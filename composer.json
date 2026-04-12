@@ -1,0 +1,7 @@
+{
+    "require": {
+        "react/http": "^1.11",
+        "react/socket": "^1.17",
+        "react/promise": "^3.2"
+    }
+}

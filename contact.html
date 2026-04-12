@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - ReactPHP</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📞 Formulario de Contacto</h1>
+        <p>El envío se procesa de forma <strong>ASÍNCRONA</strong> sin bloquear el servidor</p>
+        
+        <form method="POST" action="/contact" class="contact-form">
+            <div class="form-group">
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="correo">Correo electrónico:</label>
+                <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit">📨 Enviar Mensaje (Asíncrono)</button>
+        </form>
+        
+        <div class="info-async">
+            <h3>⚡ Demostración de Asincronía</h3>
+            <p>Al enviar este formulario, el servidor simula un proceso de 2 segundos (envío de correo) 
+            <strong>SIN BLOQUEAR</strong> otras solicitudes. Puedes abrir otra pestaña y seguir navegando 
+            mientras se procesa este envío.</p>
+        </div>
+        
+        <a href="/" class="back-link">⬅ Volver al inicio</a>
+    </div>
+</body>
+</html>

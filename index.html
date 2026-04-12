@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReactPHP - Servidor Event-Driven</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 ReactPHP - Servidor Event-Driven</h1>
+        <p>Servidor no bloqueante con paradigma asíncrono</p>
+        
+        <nav class="nav-links">
+            <a href="/">🏠 Inicio</a>
+            <a href="/contact">📞 Contacto</a>
+            <a href="/data">📊 Ver Datos (JSON)</a>
+            <a href="/slow">🐌 Prueba Simultaneidad</a>
+        </nav>
+        
+        <div class="crud-section">
+            <h2>📝 CRUD de Productos</h2>
+            
+            <form method="POST" action="/add" class="add-form">
+                <input type="text" name="nombre" placeholder="Nombre del producto" required>
+                <button type="submit">➕ Agregar Producto</button>
+            </form>
+            
+            <h3>📋 Lista de Productos</h3>
+            <div id="productos-container">
+                <p>Cargando productos...</p>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h3>⚡ Características del Servidor</h3>
+            <ul>
+                <li>✅ Servidor Event-Driven con ReactPHP</li>
+                <li>✅ Manejo asíncrono de solicitudes</li>
+                <li>✅ Operaciones CRUD no bloqueantes</li>
+                <li>✅ Simultaneidad demostrada en /slow</li>
+                <li>✅ Docker y Kubernetes ready</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        async function cargarProductos() {
+            try {
+                const response = await fetch('/data');
+                const productos = await response.json();
+                
+                const container = document.getElementById('productos-container');
+                
+                if (productos.length === 0) {
+                    container.innerHTML = '<p class="empty">No hay productos aún. ¡Agrega uno!</p>';
+                    return;
+                }
+                
+                let html = '<table class="productos-table">';
+                html += '<tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr>';
+                
+                productos.forEach(producto => {
+                    html += `
+                        <tr>
+                            <td>${producto.id}</td>
+                            <td>${escapeHtml(producto.nombre)}</td>
+                            <td>
+                                <a href="/edit?id=${producto.id}" class="btn-edit">✏️ Editar</a>
+                                <a href="/delete?id=${producto.id}" class="btn-delete" onclick="return confirm('¿Eliminar ${escapeHtml(producto.nombre)}?')">❌ Eliminar</a>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</table>';
+                container.innerHTML = html;
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('productos-container').innerHTML = '<p class="error">Error al cargar productos</p>';
+            }
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Cargar productos automáticamente
+        cargarProductos();
+        
+        // Recargar cada 5 segundos (para demostrar actualización)
+        setInterval(cargarProductos, 5000);
+    </script>
+</body>
+</html>
